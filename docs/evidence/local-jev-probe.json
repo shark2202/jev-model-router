@@ -1,0 +1,34 @@
+[
+  {
+    "name": "deep",
+    "prompt": "Design a multi-step migration architecture and debug the plan.",
+    "choice": "deep",
+    "probabilities": {
+      "fast": 0.025575930191878777,
+      "deep": 0.9744240698081212
+    },
+    "confidence": 0.9488481396162425,
+    "seconds": 0.34,
+    "model": "0.8B-Instant-MLX-4bit",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 0
+    }
+  },
+  {
+    "name": "fast",
+    "prompt": "Reply with the single word OK.",
+    "choice": "fast",
+    "probabilities": {
+      "fast": 0.9036748498296019,
+      "deep": 0.09632515017039807
+    },
+    "confidence": 0.8073496996592038,
+    "seconds": 0.085,
+    "model": "0.8B-Instant-MLX-4bit",
+    "usage": {
+      "input_tokens": 199,
+      "output_tokens": 0
+    }
+  }
+]

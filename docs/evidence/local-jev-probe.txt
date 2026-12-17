@@ -1,0 +1,11 @@
+Local TypeSafe-compatible Jev service probe
+GET http://127.0.0.1:18099/v1/models -> model 0.8B-Instant-MLX-4bit (StartLux-Decision, one pass)
+POST http://127.0.0.1:18099/v1/systemone, Authorization: Bearer <local key>
+Request uses the exact instructions and route criteria from cordis.patch.yml.
+
+[deep] Design a multi-step migration architecture and debug the plan.
+choice=deep probabilities={"fast": 0.025575930191878777, "deep": 0.9744240698081212} confidence=0.9488481396162425 time=0.34s
+
+[fast] Reply with the single word OK.
+choice=fast probabilities={"fast": 0.9036748498296019, "deep": 0.09632515017039807} confidence=0.8073496996592038 time=0.085s
+

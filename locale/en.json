@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Jev model router",
+    "description": "Uses TypeSafe's Jev decision model to pick a configured model route for each new user turn. Sends the latest user message (up to maxStateChars, default 4000 characters) to the configured TypeSafe API; it does not send prior history or tool output. Requires a TYPESAFE_API_KEY credential and at least two routes. Timeout, API failure, or a probability below minProbability leaves the current model unchanged."
+  }
+}

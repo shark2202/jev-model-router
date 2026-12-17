@@ -1,0 +1,52 @@
+Configuration UI verification — DSH 0.3.0-rc.2 — 2026-12-17
+
+1. Host Config schema (cordis_inspect → Config.listConfigs,
+   entry include:jev-model-router, status: schema)
+   The following fields carry x-cordis.volatile: true:
+     apiKeyEnv, baseURL, jevModel, instructions, minProbability,
+     timeoutMs, maxStateChars, routes
+   enabled is intentionally ordinary (not volatile); the Plugins row switch
+   owns enable/disable.
+
+2. Live client slot (cordis_inspect → Slots.listSubTree root: plugins.row.config)
+   selected.occupants:
+     registrant: jev-model-router
+     key: jev-model-router#jev-model-router
+     priority: 0
+     active: true
+   The occupant is registered only inside
+   ctx.configForms.whileServed(['jev-model-router'], ...), so its presence also
+   shows that the settings namespace jev-model-router is served.
+
+2.1 Direct UI entries (same locale namespace, same config form)
+   sidebar.panellist occupants:
+     registrant: jev-model-router, id: jev-model-router, order: 20, active: true
+   main occupants:
+     registrant: jev-model-router, key: jev-model-router, active: true
+   settings.section occupants:
+     registrant: jev-model-router, id: jev-model-router, order: 30, active: true
+   settings.section.icon occupants:
+     registrant: jev-model-router, id: jev-model-router, active: true
+   The sidebar icon label is the `panel` locale key ("Jev 路由" / "Jev routes");
+   the Settings nav label is the `nav` locale key ("Jev 模型路由" / "Jev model router").
+
+3. Source checks
+   client.js uses window.__ModuleLoader__.load({id: 'jev-model-router', ...})
+   and registers plugins.row.config with locale namespace jev-model-router.
+   It imports only react via the browser module table, uses --dsw-alias-*
+   theme tokens, and registers en + zh copy.
+
+4. Unit checks
+   test/client.test.mjs (4 tests) validates:
+     - registration id/inject/apply and test helper surface
+     - draftFrom/parseDraft round-trip
+     - malformed JSON, too-short route arrays, duplicate ids
+     - invalid route fields, id charset, numeric bounds, URL, required text
+
+5. Not verified here
+   The authenticated GUI was not available to this agent for visual
+   inspection or a real click-save round trip (the separate browser session
+   reached the "connect to this Host" login gate; the model has no image
+   input). The configuration page's slot is active and its settings service
+   namespace is served; visual rendering and a live save still require a user
+   check from the already-open DSH window.

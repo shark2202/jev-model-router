@@ -1,0 +1,27 @@
+
+> jev-model-router@0.4.0 test
+> node --test test/*.test.mjs
+
+✔ client module registers the row configuration page for the expected key (0.975ms)
+✔ draftFrom and parseDraft round-trip a valid configuration (0.228709ms)
+✔ parseDraft rejects malformed route JSON and invalid route arrays (0.142834ms)
+✔ parseDraft rejects invalid route fields and bounds (0.096875ms)
+✔ parseRoutesText and uniqueRouteId support adding catalog models as routes (0.19675ms)
+✔ validateConfig applies defaults and validates routes (1.04675ms)
+✔ extractUserText and isUserPromptMessage only accept human user text (0.117167ms)
+✔ buildSystemOneRequest and interpretChoice use the choice probability (0.397125ms)
+✔ systemOneEndpoint accepts a root URL and a TypeSafe-style /v1 api_base (0.058583ms)
+✔ idle insert holds the wake in maintenance, routes once, then uses the claim event (2.775375ms)
+✔ a queued message is routed at claim, not during the running turn (0.795084ms)
+✔ low probability, HTTP failure, missing key and timeout keep the current model (114.382334ms)
+✔ invalid configured route is not selected when the llm service rejects it (2.848417ms)
+✔ disabled config registers no listeners and makes no request (0.184167ms)
+✔ snapshotConfig unwraps volatile refs and the router rereads live values (5.109375ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.542875

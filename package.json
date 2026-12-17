@@ -1,0 +1,69 @@
+{
+  "name": "dsh-jev-model-router",
+  "version": "0.4.0",
+  "description": "Use TypeSafe's Jev decision model to route each new DSH user turn to a configured model.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "LICENSE",
+    "icon.svg",
+    "docs",
+    "test",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "model-router",
+    "llm-router",
+    "typesafe",
+    "jev"
+  ],
+  "author": "shark2202",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shark2202/jev-model-router.git"
+  },
+  "homepage": "https://github.com/shark2202/jev-model-router#readme",
+  "bugs": {
+    "url": "https://github.com/shark2202/jev-model-router/issues"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "~3.20.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "license": "MIT"
+}

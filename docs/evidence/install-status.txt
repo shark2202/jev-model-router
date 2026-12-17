@@ -1,0 +1,53 @@
+DSH 0.3.0-rc.2 — desktop profile — initial install 2026-12-16; 0.4.0 reload 2026-12-17
+
+2026-12-16 plugin_manager install_bundle (0.1.0):
+  stage: enable
+  target: jev-model-router
+  enabled: true
+  changed: true
+  application: applied
+  warnings: []
+  packageResult.exitCode: 0
+
+2026-12-17 after adding client.js / volatile fields, plugin_manager set_plugin
+(target include:jev-model-router, enabled: true) returned application: applied,
+warnings: []. The profile link resolves to /Users/mac/codes/dsh-z/jev-model-router
+whose package.json now reports version 0.4.0.
+
+plugin_manager list_plugins (relevant entry):
+  entryId: include:jev-model-router
+  moduleName: jev-model-router
+  enabled: true
+  fiberPhase: active
+  patchId: jev-model-router
+
+cordis_inspect Config.listConfigs (name: jev-model-router):
+  id: include:jev-model-router
+  patchId: jev-model-router
+  name: jev-model-router
+  status: schema
+  packageDir: /Users/mac/.dsh/profiles/desktop/node_modules/jev-model-router
+  acceptsMissing: true
+  defaults: enabled=true, apiKeyEnv=TYPESAFE_API_KEY, baseURL=https://api.typesafe.ai,
+            jevModel=jev-latest, minProbability=0.55, timeoutMs=1500, maxStateChars=4000
+
+profile package.json:
+  dependencies: jev-model-router = link:/Users/mac/codes/dsh-z/jev-model-router
+  dsh.profile.bundles: [..., dsh-alive, jev-model-router]
+
+Note: pnpm printed a peerDependencies warning for the linked package
+(@deepseek-ai/schemastery), but Config.listConfigs resolved the schema and
+list_plugins reports the router fiber active. The runtime resolution works.
+
+After the 0.4.0 reload, cordis_inspect Slots.listSubTree(root: plugins.row.config)
+showed an active occupant keyed jev-model-router#jev-model-router (registrant
+jev-model-router). See ui-config.txt for the config UI evidence.
+
+Local Jev wiring (2026-12-17):
+  GET http://127.0.0.1:18099/v1/models -> 0.8B-Instant-MLX-4bit
+  POST http://127.0.0.1:18099/v1/systemone works with Authorization: Bearer local
+  bundle config: baseURL=http://127.0.0.1:18099/v1, jevModel=0.8B-Instant-MLX-4bit,
+                 minProbability=0.5, timeoutMs=5000, maxStateChars=4000
+  DSH credentials ref TYPESAFE_API_KEY = local (added to ~/.dsh/.credentials.yaml)
+  actual local-Jev E2E: deep prompt -> deep-model, fast prompt -> fast-model
+  (see e2e-deep.txt, e2e-fast.txt, local-jev-probe.txt)

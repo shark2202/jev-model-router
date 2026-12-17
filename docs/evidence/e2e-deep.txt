@@ -1,0 +1,20 @@
+E2E acceptance run — deep route — REAL local TypeSafe-compatible Jev service
+DSH version: 0.3.0-rc.2
+Profile: jev-router-local-e2e (temporary, removed after test)
+Jev: http://127.0.0.1:18099/v1  model 0.8B-Instant-MLX-4bit  minProbability 0.5  timeoutMs 5000
+LLM provider: local OpenAI-compatible stub (only to observe the selected model)
+Task: Design a multi-step migration architecture and debug the plan.
+
+--- actual local Jev response (exact instructions/criteria from cordis.patch.yml) ---
+choice=deep probabilities={"fast":0.025575930191878777,"deep":0.9744240698081212} time=0.34s
+
+--- stub LLM request log ---
+{"method":"POST","path":"/v1/chat/completions","model":"deep-model","stream":true,"messageCount":4}
+{"method":"POST","path":"/v1/chat/completions","model":"deep-model","stream":true,"messageCount":2}
+
+--- DSH session events (session-0b69795b-d8c9-4209-8422-1d8432165cfd) ---
+model/selection 5 {'provider': 'jevstub', 'model': 'deep-model'}
+turn/start 6 {'turn': 1}
+request/header 13 {'provider': 'jevstub', 'model': 'deep-model'}
+
+Result: PASS — model/selection seq 5 precedes turn/start seq 6; request/header config = deep-model.

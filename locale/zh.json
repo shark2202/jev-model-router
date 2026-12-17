@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Jev 模型路由",
+    "description": "用 TypeSafe 的 Jev 决策模型为每条新的用户消息选择配置好的模型路由。会把最新用户消息（最多 maxStateChars，默认 4000 字符）发送到配置的 TypeSafe API；不发送历史记录或工具输出。需要 TYPESAFE_API_KEY 凭据和至少两条路由。超时、API 失败或概率低于 minProbability 时保持当前模型不变。"
+  }
+}
